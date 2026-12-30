@@ -10,14 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
-// PREENCHER ANTES DE PUBLICAR. Com algum campo vazio, a página fica em pré-lançamento e não vende.
+// Sem os links de pagamento ou a aprovação das fichas, a página fica em pré-lançamento e não vende.
 const CONFIG = {
-  checkoutCompleto: '',  // link de pagamento do completo, R$ 29,90
-  checkoutGuia: '',      // link de pagamento só do guia, R$ 19,90
-  vendedor: '',          // nome ou razão social, com CPF ou CNPJ
-  endereco: '',          // endereço físico do vendedor
-  contato: '',           // e-mail de atendimento
-  fichasAprovadas: '',   // escrever 'sim' quando o técnico aprovar as fichas 11 a 40
+  checkoutCompleto: 'https://pay.kiwify.com.br/TDkBfxg',  // link de pagamento do completo, R$ 29,90
+  checkoutGuia: 'https://pay.kiwify.com.br/VM4zGg8',      // link de pagamento só do guia, R$ 19,90
+  vendedor: '',          // opcional: aparece no rodapé se preenchido
+  endereco: '',          // opcional
+  contato: '',           // opcional
+  fichasAprovadas: 'sim',   // escrever 'sim' quando o técnico aprovar as fichas 11 a 40
   revisor: ''            // nome do técnico e anos de profissão, só com autorização dele
 };
 </script>
@@ -265,13 +265,13 @@ abrir('Não gela');
 
 document.querySelectorAll('[data-plano]').forEach(b => b.onclick = () => { const url = CONFIG[b.dataset.plano];
   if(url) location.href = url; else b.nextElementSibling.textContent = 'O pagamento ainda não está ligado nesta versão.'; });
-const nomes = {checkoutCompleto:'link de pagamento do completo',checkoutGuia:'link de pagamento do guia',vendedor:'nome e CPF ou CNPJ do vendedor',endereco:'endereço',contato:'e-mail de atendimento',fichasAprovadas:'aprovação das fichas 11 a 40'};
+const nomes = {checkoutCompleto:'link de pagamento do completo',checkoutGuia:'link de pagamento do guia',fichasAprovadas:'aprovação das fichas 11 a 40'};
 const falta = Object.keys(nomes).filter(k => !CONFIG[k]);
 if(falta.length){ $('#rascunho').hidden = false; $('#rascunho').textContent = 'Pré-lançamento. As vendas ainda não começaram.'; console.info('Falta para vender: ' + falta.map(k => nomes[k]).join(', '));
   document.querySelectorAll('[data-plano]').forEach(b => { b.disabled = true; b.textContent = 'Vendas em breve'; });
   document.querySelectorAll('a.bt').forEach(a => a.textContent = 'Ver o que vem no guia'); }
 if(CONFIG.revisor){ $('#revisor').hidden = false; $('#revisor').textContent = 'Fichas revisadas por ' + CONFIG.revisor + '.'; }
-$('#rodape').textContent = ['Guia do Split', CONFIG.vendedor, CONFIG.endereco, CONFIG.contato].filter(Boolean).join('. ');
+$('#rodape').textContent = ['Guia do Split', CONFIG.vendedor, CONFIG.endereco, CONFIG.contato, 'Pagamento, dúvidas e reembolso pela Kiwify.'].filter(Boolean).join('. ');
 // barra fixa no celular: aparece depois do botão do topo e some na oferta
 const vis = {}; const io = new IntersectionObserver(es => { es.forEach(e => vis[e.target.id] = e.isIntersecting || (e.target.id === 'ctaTopo' && e.boundingClientRect.top > 0));
   $('#barra').classList.toggle('on', !vis.ctaTopo && !vis.oferta && !vis.ficha); });
