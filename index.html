@@ -15,7 +15,7 @@ const CONFIG = {
   checkoutCompleto: 'https://pay.kiwify.com.br/TDkBfxg',  // link de pagamento do completo, R$ 29,90
   checkoutGuia: 'https://pay.kiwify.com.br/VM4zGg8',      // link de pagamento só do guia, R$ 19,90
   checkoutDesconto: 'https://pay.kiwify.com.br/jQyyRBa',  // completo por R$ 24,90, só no popup
-  bonusAprovados: '',    // escrever 'sim' depois de aprovar e subir recibo e mensagens na Kiwify
+  bonusAprovados: 'sim', // recibo e mensagens aprovados e entregues na Kiwify
   vendedor: '',          // opcional: aparece no rodapé se preenchido
   endereco: '',          // opcional
   contato: '',           // opcional
@@ -178,6 +178,8 @@ details p{padding-bottom:20px}
     <li><a href="img/orcamento.webp" target="_blank" rel="noopener"><img src="img/orcamento.webp" width="756" height="1784" loading="lazy" alt="Modelo de orçamento em branco"></a><span>Orçamento para preencher e mandar. Vem no completo.</span></li>
     <li><a href="img/laudo.webp" target="_blank" rel="noopener"><img src="img/laudo.webp" width="1100" height="1554" loading="lazy" alt="Modelo de laudo de atendimento em branco"></a><span>Laudo de atendimento em uma folha A4. Vem no completo.</span></li>
     <li><a href="img/checklist.webp" target="_blank" rel="noopener"><img src="img/checklist.webp" width="1100" height="1554" loading="lazy" alt="Checklist de manutenção em branco"></a><span>Checklist de manutenção em uma folha A4. Vem no completo.</span></li>
+    <li><a href="img/recibo.webp" target="_blank" rel="noopener"><img src="img/recibo.webp" width="1100" height="1554" loading="lazy" alt="Modelo de recibo com garantia em branco"></a><span>Recibo com garantia em uma folha A4. Vem no completo.</span></li>
+    <li><a href="img/mensagens.webp" target="_blank" rel="noopener"><img src="img/mensagens.webp" width="756" height="1784" loading="lazy" alt="Mensagens prontas para mandar o orçamento, responder quem achou caro e cobrar resposta"></a><span>Mensagens de WhatsApp para copiar e trocar os dados. Vêm no completo.</span></li>
   </ul>
 </div></section>
 
@@ -213,7 +215,7 @@ details p{padding-bottom:20px}
     <h2>Achou o defeito, mande o valor por escrito</h2>
     <p>O modelo de orçamento tem lugar para a queixa, o teste que você fez e o resultado. O cliente vê de onde saiu o preço e assina antes de você comprar a peça.</p>
     <p>Ele também traz os campos que o Código de Defesa do Consumidor pede no artigo 40: mão de obra, materiais, forma de pagamento e as datas de início e término.</p>
-    <p class="menor">No completo vão ainda o laudo para deixar com o cliente e o checklist de manutenção.</p>
+    <p class="menor">No completo vão ainda o laudo e o recibo com garantia para deixar com o cliente, o checklist de manutenção e 12 mensagens prontas de WhatsApp.</p>
   </div>
   <div class="folha" role="img" aria-label="Modelo de orçamento em branco com campos de queixa, teste feito, mão de obra, peças, total e datas">
     <h3>Orçamento de serviço</h3>
@@ -234,7 +236,7 @@ details p{padding-bottom:20px}
     </div>
     <div class="plano menorzinho">
       <h3>Só o guia</h3><p class="preco">R$ 19,90</p><p class="menor">Pagamento único</p>
-      <ul><li>Guia do Split com 40 fichas de diagnóstico</li><li>Sem orçamento, laudo e checklist</li></ul>
+      <ul><li>Guia do Split com 40 fichas de diagnóstico</li><li>Sem os modelos e sem as mensagens</li></ul>
       <button class="bt vazado" data-plano="checkoutGuia">Quero só o guia</button><p class="erro" role="status"></p>
     </div>
   </div>
