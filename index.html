@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Guia do Split: do defeito ao orçamento</title>
+<meta name="description" content="Fichas de diagnóstico de ar-condicionado split com os testes na ordem, para abrir no celular ao lado do aparelho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+// PREENCHER ANTES DE PUBLICAR. Com algum campo vazio, a página fica em pré-lançamento e não vende.
+const CONFIG = {
+  checkoutCompleto: '',  // link de pagamento do completo, R$ 29,90
+  checkoutGuia: '',      // link de pagamento só do guia, R$ 19,90
+  vendedor: '',          // nome ou razão social, com CPF ou CNPJ
+  endereco: '',          // endereço físico do vendedor
+  contato: '',           // e-mail de atendimento
+  fichasAprovadas: '',   // escrever 'sim' quando o técnico aprovar as fichas 11 a 40
+  revisor: ''            // nome do técnico e anos de profissão, só com autorização dele
+};
+</script>
+<style>
+:root{
+  --fundo:#dbe2de; --fundo-2:#cdd6d1; --papel:#f6f5ef; --tinta:#17201f; --apoio:#43504c;
+  --linha:#aab5af; --acao:#b83a0b; --acao-forte:#932c06; --sobre-acao:#fffaf2; --sobre-tinta:#e4e9e5; --apoio-escuro:#a9b6b0;
+  --raio:4px;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --texto:"Barlow",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fundo);color:var(--tinta);font:400 18px/1.55 var(--texto)}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:72px 0}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(46px,6.6vw,80px);line-height:.96}
+h2{font-size:clamp(35px,4.6vw,52px);line-height:1.02}
+h3{font-size:24px;line-height:1.15}
+p{max-width:62ch}p+p{margin-top:16px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.escuro :focus-visible{outline-color:var(--papel)}
+.menor{font-size:16px;color:var(--apoio)}
+
+.rascunho{background:var(--tinta);color:var(--sobre-tinta);font-size:16px;padding:10px 20px}
+.marca{font:700 24px/1 var(--display);padding:22px 0}
+
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:14px 28px;border:0;border-radius:var(--raio);background:var(--acao);color:var(--sobre-acao);font:700 20px/1.2 var(--texto);text-decoration:none;text-align:center;cursor:pointer;transition:background .15s}
+.bt:hover{background:var(--acao-forte)}.bt:active{transform:translateY(1px)}
+.bt:disabled{background:var(--fundo-2);color:var(--apoio);box-shadow:none;cursor:not-allowed}
+.bt.vazado{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.bt.vazado:hover{background:var(--fundo-2)}
+
+/* abertura */
+.abre{padding:20px 0 80px}
+.abre .w{display:grid;gap:44px}
+.abre .sub{font-size:20px;line-height:1.5;margin:22px 0 28px}
+.abre .menor{margin-top:14px}
+@media(min-width:900px){.abre .w{grid-template-columns:1.12fr 1fr;gap:72px;align-items:start}.abre .txt{padding-top:24px}}
+
+/* ficha que funciona */
+.ficha{background:var(--papel);border-radius:var(--raio);padding:22px;min-height:520px;display:flex;flex-direction:column}
+.ficha .topo{font-size:16px;color:var(--apoio);margin-bottom:12px}
+.abas{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:18px;border-bottom:2px solid var(--tinta)}
+.abas button{min-height:44px;padding:8px 14px;border:0;border-radius:var(--raio);background:var(--fundo);color:var(--tinta);font:500 16px/1.2 var(--texto);cursor:pointer}
+.abas button:hover{background:var(--fundo-2)}
+.abas button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.passo{padding-top:20px;flex:1;display:flex;flex-direction:column}
+.passo .n{font:700 24px/1 var(--display);margin-bottom:8px}
+.passo .q{font-size:20px;line-height:1.4;font-weight:500}
+.resp{display:grid;gap:10px;margin-top:22px}
+.resp button{min-height:54px;padding:12px 16px;text-align:left;border:0;border-radius:var(--raio);box-shadow:inset 0 0 0 1.5px var(--tinta);background:transparent;color:var(--tinta);font:500 18px/1.3 var(--texto);cursor:pointer}
+.resp button:hover{background:var(--fundo)}.resp button:active{background:var(--fundo-2)}
+.achou{font:700 32px/1.05 var(--display)}
+.dica{margin-top:10px;font-size:17px}
+.trilha{margin-top:20px;border-top:1px solid var(--linha);font-size:16px}
+.trilha div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--linha)}
+.trilha dt{color:var(--apoio)}.trilha dd{margin:0}
+.volta{align-self:flex-start;min-height:44px;margin-top:12px;padding:8px 0;border:0;background:none;color:var(--tinta);font:500 16px var(--texto);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.ficha .aviso{margin-top:auto;padding-top:18px;font-size:16px;line-height:1.4;color:var(--apoio)}
+
+/* história */
+.duas{display:grid;gap:28px}
+@media(min-width:900px){.duas{grid-template-columns:.8fr 1.2fr;gap:72px}}
+
+/* defeitos */
+.lista{list-style:none;padding:0;margin-top:36px;border-top:2px solid var(--tinta)}
+.lista li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--linha)}
+.lista b{font:700 24px/1.15 var(--display)}
+@media(min-width:760px){.lista li{grid-template-columns:330px 1fr;align-items:baseline}}
+.claro{background:var(--papel)}
+
+/* orçamento */
+.escuro{background:var(--tinta);color:var(--sobre-tinta)}
+.escuro .menor{color:var(--apoio-escuro)}
+.escuro .w{display:grid;gap:44px;align-items:center}
+.escuro h2{margin-bottom:22px}
+@media(min-width:900px){.escuro .w{grid-template-columns:1fr 1fr;gap:72px}}
+.folha{background:var(--papel);color:var(--tinta);padding:24px;border-radius:var(--raio)}
+.folha h3{border-bottom:2px solid var(--tinta);padding-bottom:10px}
+.folha .c{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--linha);font-size:17px}
+.folha .c i{flex:1;max-width:46%}
+.folha .c.t{font-weight:700;border-bottom:2px solid var(--tinta)}
+
+/* oferta */
+.planos{display:grid;gap:20px;margin-top:36px;align-items:start}
+@media(min-width:860px){.planos{grid-template-columns:1.45fr 1fr}}
+.plano{padding:28px;border-radius:var(--raio);background:var(--fundo)}
+.plano.menorzinho{background:none;box-shadow:inset 0 0 0 1.5px var(--linha)}
+.preco{font:700 64px/1 var(--display);margin:14px 0 4px}.menorzinho .preco{font-size:42px}
+.plano ul{list-style:none;padding:0;margin:20px 0 26px}
+.plano li{padding:10px 0;border-top:1px solid var(--linha)}
+.plano .bt{width:100%}
+.erro{margin-top:12px;font-weight:500}
+
+details{border-bottom:1px solid var(--linha)}
+details:first-of-type{border-top:2px solid var(--tinta);margin-top:32px}
+summary{cursor:pointer;padding:18px 34px 18px 0;font-weight:700;font-size:20px;line-height:1.3;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:12px;font:600 32px/1.1 var(--display)}
+details[open] summary:after{content:"\2212"}
+details p{padding-bottom:20px}
+.fim{padding:36px 0 110px;font-size:16px;color:var(--apoio)}
+
+.barra{position:fixed;inset:auto 0 0;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--papel);border-top:1px solid var(--linha);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.barra.on{transform:none;visibility:visible}.barra .bt{width:100%;min-height:52px}
+@media(min-width:900px){.barra{display:none}.fim{padding-bottom:48px}}
+@media(max-width:480px){.bt{width:100%}section{padding:60px 0}.abre{padding:8px 0 64px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="rascunho" id="rascunho" hidden></div>
+<header class="w marca">Guia do Split</header>
+
+<main>
+<section class="abre"><div class="w">
+  <div class="txt">
+    <h1>Saiba qual teste fazer antes de condenar a peça</h1>
+    <p class="sub">Uma ficha para cada defeito de split, com os testes na ordem e o que fazer com cada resultado. Você abre no celular, ao lado do aparelho, e já sai com o modelo de orçamento para mandar ao cliente.</p>
+    <a class="bt" id="ctaTopo" href="#oferta">Quero o completo por R$ 29,90</a>
+    <p class="menor">Pagamento único. Se não servir, você tem 7 dias para pedir o dinheiro de volta.</p>
+  </div>
+  <div class="ficha" id="ficha">
+    <p class="topo">Teste aqui. O que o cliente reclamou?</p>
+    <div class="abas" id="abas"></div>
+    <div class="passo" id="passo" aria-live="polite" tabindex="-1"></div>
+    <p class="aviso">Medição elétrica só por profissional capacitado. O manual do modelo vale mais que qualquer guia.</p>
+  </div>
+</div></section>
+
+<section class="claro"><div class="w duas">
+  <h2>O ar gelou, o cliente pagou, e duas semanas depois ele chamou de novo</h2>
+  <div>
+    <p>Voltou a pingar. Você paga a gasolina, encaixa a visita no lugar de outro cliente e trabalha de graça, ouvindo que o serviço ficou mal feito.</p>
+    <p>Pingar engana mesmo. Pode ser dreno entupido, caimento errado ou bandeja trincada. Também pode ser vazamento de gás, porque a serpentina congela e a água aparece quando o gelo derrete. Se a visita começa pela carga de gás, o aparelho melhora por uns dias e a causa continua lá.</p>
+    <p>Você provavelmente conhece todos esses testes. Difícil é lembrar a ordem às duas da tarde, em cima da escada, com o cliente perguntando quanto vai ficar. A ficha guarda essa ordem para você.</p>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Procure pela reclamação do cliente</h2>
+  <p style="margin-top:16px">São 40 defeitos. Cada ficha traz as causas para investigar, quatro testes em sequência e o que conferir antes de trocar a peça.</p>
+  <ul class="lista">
+    <li><b>Ventila, mas não gela</b><span>Alimentação, capacitor, pressão e só depois o compressor.</span></li>
+    <li><b>Gela pouco</b><span>Sujeira, ventilação da condensadora, tamanho do aparelho e carga.</span></li>
+    <li><b>Forma gelo na evaporadora</b><span>Primeiro a passagem de ar, depois sensor e pressão.</span></li>
+    <li><b>Pinga água dentro</b><span>Dreno, caimento, bandeja e isolamento.</span></li>
+    <li><b>Não liga nada</b><span>Da tomada até o fusível da placa.</span></li>
+    <li><b>Desarma o disjuntor</b><span>O momento em que ele cai já indica por onde começar.</span></li>
+    <li><b>Compressor zumbe e não parte</b><span>Tensão na partida, capacitor e enrolamento.</span></li>
+    <li><b>Condensadora liga e desliga</b><span>Quando é o normal do aparelho e quando é defeito.</span></li>
+    <li><b>Não responde ao controle</b><span>Como testar o controle com a câmera do celular.</span></li>
+    <li><b>Erro de comunicação no inverter</b><span>Cabo, bornes e sinal antes de comprar placa.</span></li>
+    <li><b>E mais 30 defeitos</b><span>Gelo no tubo, choque na carcaça, fusível que queima de novo, ventilador parado, modo quente e outros.</span></li>
+  </ul>
+</div></section>
+
+<section class="escuro"><div class="w">
+  <div>
+    <h2>Achou o defeito, mande o valor por escrito</h2>
+    <p>O modelo de orçamento tem lugar para a queixa, o teste que você fez e o resultado. O cliente vê de onde saiu o preço e assina antes de você comprar a peça.</p>
+    <p>Ele também traz os campos que o Código de Defesa do Consumidor pede no artigo 40: mão de obra, materiais, forma de pagamento e as datas de início e término.</p>
+    <p class="menor">No completo vão ainda o laudo para deixar com o cliente e o checklist de manutenção.</p>
+  </div>
+  <div class="folha" role="img" aria-label="Modelo de orçamento em branco com campos de queixa, teste feito, mão de obra, peças, total e datas">
+    <h3>Orçamento de serviço</h3>
+    <div class="c"><span>Queixa</span><i></i></div><div class="c"><span>Teste feito</span><i></i></div><div class="c"><span>Resultado</span><i></i></div>
+    <div class="c"><span>Mão de obra</span><span>R$</span></div><div class="c"><span>Peças e materiais</span><span>R$</span></div><div class="c t"><span>Total</span><span>R$</span></div>
+    <div class="c"><span>Início e término</span><i></i></div><div class="c"><span>Aprovado por</span><i></i></div>
+  </div>
+</div></section>
+
+<section class="claro" id="oferta"><div class="w">
+  <h2>Leve para o próximo atendimento</h2>
+  <div class="planos">
+    <div class="plano">
+      <h3>Completo</h3><p class="preco">R$ 29,90</p><p class="menor">Pagamento único</p>
+      <ul><li>Guia do Split com 40 fichas de diagnóstico</li><li>Modelo de orçamento com os campos do artigo 40</li><li>Modelo de laudo para o cliente</li><li>Checklist de manutenção</li></ul>
+      <button class="bt" data-plano="checkoutCompleto">Quero o completo</button><p class="erro" role="status"></p>
+      <p class="menor" style="margin-top:14px">Depois do pagamento, o link para baixar chega no seu e-mail.</p>
+    </div>
+    <div class="plano menorzinho">
+      <h3>Só o guia</h3><p class="preco">R$ 19,90</p><p class="menor">Pagamento único</p>
+      <ul><li>Guia do Split com 40 fichas de diagnóstico</li><li>Sem orçamento, laudo e checklist</li></ul>
+      <button class="bt vazado" data-plano="checkoutGuia">Quero só o guia</button><p class="erro" role="status"></p>
+    </div>
+  </div>
+  <p id="revisor" style="margin-top:28px" hidden></p>
+</div></section>
+
+<section><div class="w duas">
+  <div><h2>Antes de comprar</h2></div>
+  <div>
+    <details open><summary>Serve para quem está começando?</summary><p>Serve para quem já atende split e sabe medir tensão, corrente e pressão com segurança. Se você nunca abriu um aparelho, faça um curso presencial primeiro. O guia não ensina instalação.</p></details>
+    <details><summary>Funciona para inverter?</summary><p>Sim. As fichas atendem convencional e inverter, e as que valem só para um dos dois vêm marcadas.</p></details>
+    <details><summary>Tem tabela de código de erro por marca?</summary><p>Não tem. O mesmo código muda de significado entre marcas e modelos, e uma tabela genérica pode fazer você trocar a peça errada. Para código, use o manual do modelo. A ficha ajuda a testar o que o manual apontou.</p></details>
+    <details><summary>Preciso de internet para usar?</summary><p>Só para baixar. É um PDF, então fica salvo no celular e abre em casa de máquina, subsolo ou onde não tiver sinal. Também dá para imprimir.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Peça o reembolso em até 7 dias depois de receber e o valor volta inteiro.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="fim"><div class="w"><p id="rodape">Guia do Split</p></div></footer>
+<div class="barra" id="barra"><a class="bt" href="#oferta">Quero o completo por R$ 29,90</a></div>
+
+<script>
+// Cada passo: [teste, [resposta, destino], [resposta, destino]]. Destino número = outro passo; lista = [achado, dica].
+const CASOS = {
+ 'Não gela': { queixa:'Ventila, mas não gela', p:[
+  ['Coloque no modo FRIO, abaixo da temperatura ambiente, e espere de 3 a 5 minutos. O compressor partiu?',['Partiu',3],['Não partiu',1]],
+  ['Meça a tensão na entrada da condensadora com o comando ativo.',['Tem tensão correta',2],['Sem tensão',['Falta alimentação na condensadora','Verifique cabo, bornes e a saída da placa interna.']]],
+  ['Modelo convencional: com tudo desligado e o capacitor descarregado, meça a capacitância.',['Dentro da tolerância',['Siga para a ficha do compressor','Meça os enrolamentos antes de condenar.']],['Fora da tolerância',['Capacitor é a causa provável','Troque por outro de mesma capacitância e tensão igual ou maior.']]],
+  ['Com o compressor rodando, compare corrente e pressões com a etiqueta e o manual.',['Dentro do esperado',['Passagem de ar','Confira filtros, serpentina e turbina.']],['Corrente e sucção baixas',['Suspeita de vazamento','Ache e repare o vazamento antes de dar carga.']]]
+ ]},
+ 'Pinga dentro': { queixa:'Pinga água dentro', p:[
+  ['Abra a frente e procure gelo na serpentina.',['Sem gelo',1],['Com gelo',['O gelo está derretendo','Siga para a ficha de gelo e comece pela passagem de ar.']]],
+  ['Com o aparelho desligado, despeje água aos poucos na bandeja.',['Escoa rápido',2],['Não escoa',['Dreno entupido','Desobstrua e repita o teste na frente do cliente.']]],
+  ['Confira o nível da evaporadora e o caimento da mangueira.',['Está certo',3],['Está errado',['Caimento errado','Corrija a instalação, sem barriga nem ponta mergulhada.']]],
+  ['Olhe a bandeja e o isolamento da tubulação.',['Inteiros',['Precisa de observação','Ligue e acompanhe por 20 minutos antes de fechar o serviço.']],['Trincada ou aberto',['Bandeja ou isolamento','Repare e teste o escoamento de novo.']]]
+ ]},
+ 'Desarma o disjuntor': { queixa:'Desarma o disjuntor', p:[
+  ['Anote o momento em que o disjuntor cai.',['Depois de um tempo ligado',1],['Na hora ou na partida',2]],
+  ['Meça a corrente em uso e compare com etiqueta, cabo e disjuntor.',['Corrente normal',['Disjuntor ou conexão quente','Procure mau contato e confira o dimensionamento.']],['Corrente alta',['Aparelho forçando','Verifique sujeira na condensadora, tensão e compressor.']]],
+  ['Desligue, confirme a ausência de tensão e isole os componentes um a um.',['Nada em curto',3],['Um deles em curto',['Componente em curto','Confirme com ele isolado antes de pedir a peça.']]],
+  ['Meça o isolamento do compressor para a carcaça, com os cabos soltos da placa.',['Dentro do manual',['Cabos e bornes','Revise emendas, umidade e fuga no cabo.']],['Isolamento baixo',['Compressor em fuga','Repita a medição antes de condenar.']]]
+ ]}
+};
+const $ = s => document.querySelector(s), el = (t,c,x) => { const e = document.createElement(t); if(c) e.className = c; if(x) e.textContent = x; return e; };
+let caso, ultimo;
+function abrir(nome, foco){ caso = nome; ultimo = null;
+  document.querySelectorAll('#abas button').forEach(b => b.setAttribute('aria-pressed', b.textContent === nome));
+  passo(0, 1, foco); }
+function passo(i, n, foco){ const [q,...rs] = CASOS[caso].p[i], box = $('#passo'); box.replaceChildren(el('p','n','Teste '+n), el('p','q',q));
+  const r = el('div','resp'); rs.forEach(([txt,dest]) => { const b = el('button','',txt); b.type = 'button';
+    b.onclick = () => { ultimo = [q,txt]; Array.isArray(dest) ? achado(dest) : passo(dest, n+1, true); }; r.append(b); });
+  box.append(r); if(n > 1) box.append(voltar()); if(foco) box.focus({preventScroll:true}); }
+function voltar(){ const b = el('button','volta','Começar de novo'); b.type = 'button'; b.onclick = () => abrir(caso, true); return b; }
+function achado([t,d]){ const box = $('#passo'), dl = el('dl','trilha');
+  [['Queixa',CASOS[caso].queixa],['Você viu',ultimo[1]],['Resultado',t]].forEach(([a,b]) => { const l = el('div'); l.append(el('dt','',a), el('dd','',b)); dl.append(l); });
+  box.replaceChildren(el('p','achou',t), el('p','dica',d), dl, el('p','dica','No completo, você anota isso no modelo de orçamento e manda o valor.'), voltar()); box.focus({preventScroll:true}); }
+Object.keys(CASOS).forEach(n => { const b = el('button','',n); b.type = 'button'; b.onclick = () => abrir(n, true); $('#abas').append(b); });
+abrir('Não gela');
+
+document.querySelectorAll('[data-plano]').forEach(b => b.onclick = () => { const url = CONFIG[b.dataset.plano];
+  if(url) location.href = url; else b.nextElementSibling.textContent = 'O pagamento ainda não está ligado nesta versão.'; });
+const nomes = {checkoutCompleto:'link de pagamento do completo',checkoutGuia:'link de pagamento do guia',vendedor:'nome e CPF ou CNPJ do vendedor',endereco:'endereço',contato:'e-mail de atendimento',fichasAprovadas:'aprovação das fichas 11 a 40'};
+const falta = Object.keys(nomes).filter(k => !CONFIG[k]);
+if(falta.length){ $('#rascunho').hidden = false; $('#rascunho').textContent = 'Pré-lançamento. As vendas ainda não começaram.'; console.info('Falta para vender: ' + falta.map(k => nomes[k]).join(', '));
+  document.querySelectorAll('[data-plano]').forEach(b => { b.disabled = true; b.textContent = 'Vendas em breve'; });
+  document.querySelectorAll('a.bt').forEach(a => a.textContent = 'Ver o que vem no guia'); }
+if(CONFIG.revisor){ $('#revisor').hidden = false; $('#revisor').textContent = 'Fichas revisadas por ' + CONFIG.revisor + '.'; }
+$('#rodape').textContent = ['Guia do Split', CONFIG.vendedor, CONFIG.endereco, CONFIG.contato].filter(Boolean).join('. ');
+// barra fixa no celular: aparece depois do botão do topo e some na oferta
+const vis = {}; const io = new IntersectionObserver(es => { es.forEach(e => vis[e.target.id] = e.isIntersecting || (e.target.id === 'ctaTopo' && e.boundingClientRect.top > 0));
+  $('#barra').classList.toggle('on', !vis.ctaTopo && !vis.oferta && !vis.ficha); });
+['ctaTopo','oferta','ficha'].forEach(i => io.observe(document.getElementById(i)));
+</script>
+</body>
+</html>
